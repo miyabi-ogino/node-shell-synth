@@ -1,10 +1,14 @@
-#!/bin/sh
+#! /usr/bin/env sh
 
-
-if [ -f ./hello_world ]; then
-  rm hello_world
+if [ -f "./hello_world" ]; then
+  echo "Delete old exec-binary."
+  rm "./hello_world"
 fi
 
-gcc -Os -o hello_world hello_world.c
+echo "Compile c files."
 
-node main.js
+gcc -Os -o "./hello_world" "./hello_world.c"
+
+
+echo "Exec node script."
+node "./main.js"
